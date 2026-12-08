@@ -1,15 +1,15 @@
+import { Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import Services from "./pages/services";
+import About from "./pages/about";
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-100 p-10">
-      <h1 className="text-4xl font-bold text-blue-600">
-        Hello World
-      </h1>
-
-      <p className="mt-4 text-slate-600">
-        Welcome to Stellar Technologies
-      </p>
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/about" element={<About />} />
+    </Routes>
   );
 }
 
