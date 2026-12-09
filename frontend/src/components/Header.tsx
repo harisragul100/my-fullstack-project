@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useMatch } from "react-router-dom";
 
 const megaMenuItems = [
   { label: "All Services", to: "/services" },
@@ -11,6 +11,7 @@ const megaMenuItems = [
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const isServicesActive = useMatch("/services/*");
   const menuRef = useRef<HTMLDivElement>(null);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -64,7 +65,11 @@ export default function Header() {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setIsOpen((prev) => !prev)}
-              className="flex items-center gap-1 text-gray-600 hover:text-blue-600"
+              className={`flex items-center gap-1 cursor-pointer ${
+                isServicesActive
+                  ? "text-blue-600"
+                  : "text-gray-600 hover:text-blue-600"
+              }`}
             >
               Services
               <span>
