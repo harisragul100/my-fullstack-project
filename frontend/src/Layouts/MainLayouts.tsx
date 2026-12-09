@@ -1,18 +1,13 @@
-import type { ReactNode } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
-interface MainLayoutProps {
-  children?: ReactNode;
-}
-
-function MainLayout({ children }: MainLayoutProps) {
+function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-gray-900">
+    <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        {children ?? <Outlet />}
+        <Outlet />
       </main>
       <Footer />
     </div>
