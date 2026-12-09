@@ -1,16 +1,21 @@
 import { Route, Routes } from "react-router-dom";
+import MainLayout from "./Layouts/MainLayouts";
 import Home from "./pages/Home";
 import Services from "./pages/services";
 import About from "./pages/about";
-import Contact from "./pages/contact";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/notfound";
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/services" element={<Services />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/contact" element={<Contact />} />
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
     </Routes>
   );
 }
