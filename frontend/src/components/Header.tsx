@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useMatch } from "react-router-dom";
 
@@ -44,8 +44,12 @@ export default function Header() {
     <header className="bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="text-2xl font-bold text-blue-600">
-          My First App
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-2xl font-bold text-blue-600"
+        >
+          <Zap className="w-6 h-6" />
+          <span>My First App</span>
         </Link>
 
         {/* Navigation */}
