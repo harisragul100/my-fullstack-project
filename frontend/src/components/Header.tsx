@@ -1,6 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export default function Header() {
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    isActive
+      ? "text-blue-600 font-semibold"
+      : "text-gray-600 hover:text-blue-600";
+
   return (
     <header className="bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -11,9 +16,15 @@ export default function Header() {
 
         {/* Navigation */}
         <nav className="flex items-center gap-8">
-          <Link to="/">Home</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/about">About</Link>
+          <NavLink to="/" end className={navLinkClass}>
+            Home
+          </NavLink>
+          <NavLink to="/services" className={navLinkClass}>
+            Services
+          </NavLink>
+          <NavLink to="/about" className={navLinkClass}>
+            About
+          </NavLink>
         </nav>
 
         {/* CTA */}
