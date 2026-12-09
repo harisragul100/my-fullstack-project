@@ -2,27 +2,11 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
-const serviceItems = [
-  {
-    title: "All Services",
-    description: "Explore our full suite of capabilities.",
-    to: "/services",
-  },
-  {
-    title: "Web Development",
-    description: "Modern full-stack React and TypeScript apps.",
-    to: "/services",
-  },
-  {
-    title: "UI / UX Design",
-    description: "Clean, responsive interfaces built with Tailwind.",
-    to: "/services",
-  },
-  {
-    title: "Consulting",
-    description: "Architecture reviews and technical guidance.",
-    to: "/contact",
-  },
+const megaMenuItems = [
+  { label: "All Services", to: "/services" },
+  { label: "Web Development", to: "/services/web-development" },
+  { label: "Mobile Development", to: "/services/mobile-development" },
+  { label: "Cloud Solutions", to: "/services/cloud" },
 ];
 
 export default function Header() {
@@ -70,14 +54,19 @@ export default function Header() {
           </NavLink>
 
           {/* Mega Menu */}
-          <div ref={menuRef} className="relative">
+          <div
+            ref={menuRef}
+            className="relative"
+            onMouseEnter={() => setIsOpen(true)}
+            onMouseLeave={() => setIsOpen(false)}
+          >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setIsOpen((prev) => !prev)}
-              className="flex items-center gap-1 text-gray-600 hover:text-blue-600 cursor-pointer"
+              className="flex items-center gap-1 text-gray-600 hover:text-blue-600"
             >
-              <span>Services</span>
+              Services
               <span>
                 {isOpen ? (
                   <ChevronDown className="w-4 h-4 inline-block" />
@@ -88,21 +77,16 @@ export default function Header() {
             </button>
 
             {isOpen && (
-              <div className="absolute left-1/2 top-full z-50 mt-4 w-[460px] -translate-x-1/2 rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
-                <div className="grid grid-cols-2 gap-3">
-                  {serviceItems.map((item) => (
+              <div className="absolute top-full left-0 pt-2 w-64 z-50">
+                <div className="bg-white border border-slate-200 rounded-lg shadow-lg p-2">
+                  {megaMenuItems.map((item) => (
                     <Link
-                      key={item.title}
+                      key={item.to}
                       to={item.to}
                       onClick={() => setIsOpen(false)}
-                      className="rounded-lg p-3 transition-colors hover:bg-slate-50"
+                      className="block p-3 rounded-md hover:bg-slate-100"
                     >
-                      <div className="text-sm font-semibold text-gray-900">
-                        {item.title}
-                      </div>
-                      <p className="mt-1 text-xs text-gray-500">
-                        {item.description}
-                      </p>
+                      {item.label}
                     </Link>
                   ))}
                 </div>
