@@ -38,12 +38,12 @@ export const services: ServiceItem[] = [
     title: "Cloud Solutions",
     shortDescription: "Reliable, scalable cloud infrastructure and DevOps.",
     description:
-      "We help teams architect, migrate, and automate cloud infrastructure with high availability, security, and CI/CD best practices.",
+      "We help businesses build secure and scalable cloud infrastructure.",
     features: [
-      "Cloud architecture & migration",
-      "CI/CD pipeline automation",
-      "Containerization with Docker & Kubernetes",
-      "Monitoring, security, and scaling",
+      "Cloud Migration",
+      "AWS Solutions",
+      "DevOps",
+      "Infrastructure Management",
     ],
   },
 ];
