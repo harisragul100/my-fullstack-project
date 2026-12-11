@@ -52,8 +52,8 @@ export const siteConfig: SiteConfig = {
     { label: "Support & Uptime", value: "24/7" },
   ],
   contact: {
-    email: "hello@myfirstapp.com",
-    phone: "+1 (555) 123-4567",
+    email: "pvharisragul06@gmail.com",
+    phone: "+91 8610577691",
     location: "Remote / Worldwide",
   },
   copyright: "© 2026 My First App. All rights reserved.",
