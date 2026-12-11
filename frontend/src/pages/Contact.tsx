@@ -4,6 +4,7 @@ import { siteConfig } from "../data/site";
 
 type FormSubmitResponse = {
   success?: boolean | string;
+  message?: string;
 };
 
 export default function Contact() {
@@ -45,14 +46,15 @@ export default function Contact() {
       });
 
       const result = (await response.json().catch(() => null)) as FormSubmitResponse | null;
-      if (!response.ok || result?.success === false || result?.success === "false") {
-        throw new Error("Submission failed");
+      if (!response.ok || String(result?.success).toLowerCase() !== "true") {
+        setNotice(result?.message || "FormSubmit couldn’t accept this message. Please check the recipient’s verification email or email us directly.");
+        return;
       }
 
       formElement.reset();
       setNotice("Thanks! Your message has been sent.");
     } catch {
-      setNotice("We couldn’t send your message right now. Please try again or email us directly.");
+      setNotice("We couldn’t reach the email service. Please try again or email us directly.");
     } finally {
       setIsSending(false);
     }
