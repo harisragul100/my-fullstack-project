@@ -1,34 +1,31 @@
-import { ChevronDown, ChevronUp, Zap } from "lucide-react";
+import { ChevronDown, ChevronUp, Menu, X, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useMatch } from "react-router-dom";
-
-const megaMenuItems = [
-  { label: "All Services", to: "/services" },
-  { label: "Web Development", to: "/services/web-development" },
-  { label: "Mobile Development", to: "/services/mobile-development" },
-  { label: "Cloud Solutions", to: "/services/cloud" },
-];
+import { services } from "../data/service";
+import { siteConfig } from "../data/site";
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isServicesActive = useMatch("/services/*");
   const menuRef = useRef<HTMLDivElement>(null);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    isActive
-      ? "text-blue-600"
-      : "text-gray-600 hover:text-blue-600";
+    `text-sm font-medium transition-colors ${
+      isActive ? "text-emerald-600" : "text-slate-500 hover:text-slate-900"
+    }`;
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
+        setIsMegaMenuOpen(false);
       }
     }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setIsOpen(false);
+        setIsMegaMenuOpen(false);
+        setIsMobileMenuOpen(false);
       }
     }
 
@@ -41,81 +38,187 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Logo */}
+    <header className="bg-white border-b border-slate-100">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-10">
+        {/* Logo matching golden badge + bold dark brand */}
         <Link
           to="/"
-          className="flex items-center gap-2 text-2xl font-bold text-blue-600"
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-slate-900"
         >
-          <Zap className="w-6 h-6" />
-          <span>My First App</span>
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-yellow-500 text-slate-900 shadow-xs">
+            <Zap className="h-4 w-4 fill-current" />
+          </span>
+          <span>{siteConfig.name}</span>
         </Link>
 
-        {/* Navigation */}
-        <nav className="flex items-center gap-8">
-          <NavLink to="/" end className={navLinkClass}>
-            Home
-          </NavLink>
+        {/* Right-aligned Navigation & Outlined Pill CTA */}
+        <div className="hidden items-center gap-9 md:flex">
+          <nav className="flex items-center gap-8" aria-label="Main navigation">
+            <NavLink to="/" end className={navLinkClass}>
+              Home
+            </NavLink>
 
-          {/* Mega Menu */}
-          <div
-            ref={menuRef}
-            className="relative"
-            onMouseEnter={() => setIsOpen(true)}
-            onMouseLeave={() => setIsOpen(false)}
-          >
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              onClick={() => setIsOpen((prev) => !prev)}
-              className={`flex items-center gap-1 cursor-pointer ${
-                isServicesActive
-                  ? "text-blue-600"
-                  : "text-gray-600 hover:text-blue-600"
-              }`}
+            {/* Services Mega Menu */}
+            <div
+              ref={menuRef}
+              className="relative"
+              onMouseEnter={() => setIsMegaMenuOpen(true)}
+              onMouseLeave={() => setIsMegaMenuOpen(false)}
             >
-              Services
-              <span>
-                {isOpen ? (
-                  <ChevronDown className="w-4 h-4 inline-block" />
+              <button
+                type="button"
+                aria-expanded={isMegaMenuOpen}
+                onClick={() => setIsMegaMenuOpen((prev) => !prev)}
+                className={`flex cursor-pointer items-center gap-1 text-sm font-medium transition-colors ${
+                  isServicesActive
+                    ? "text-emerald-600"
+                    : "text-slate-500 hover:text-slate-900"
+                }`}
+              >
+                <span>Services</span>
+                {isMegaMenuOpen ? (
+                  <ChevronUp className="h-4 w-4" />
                 ) : (
-                  <ChevronUp className="w-4 h-4 inline-block" />
+                  <ChevronDown className="h-4 w-4" />
                 )}
-              </span>
-            </button>
+              </button>
 
-            {isOpen && (
-              <div className="absolute top-full left-0 pt-2 w-64 z-50">
-                <div className="bg-white border border-slate-200 rounded-lg shadow-lg p-2">
-                  {megaMenuItems.map((item) => (
+              {isMegaMenuOpen && (
+                <div className="absolute right-0 top-full z-50 w-72 pt-3">
+                  <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
                     <Link
-                      key={item.to}
-                      to={item.to}
-                      onClick={() => setIsOpen(false)}
-                      className="block p-3 rounded-md hover:bg-slate-100"
+                      to="/services"
+                      onClick={() => setIsMegaMenuOpen(false)}
+                      className="block rounded-lg p-3 transition-colors hover:bg-emerald-50/70"
                     >
-                      {item.label}
+                      <div className="text-sm font-semibold text-slate-900">
+                        All Services
+                      </div>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        Browse everything we build
+                      </p>
                     </Link>
-                  ))}
+
+                    <div className="my-1 border-t border-slate-100" />
+
+                    {services.map((service) => (
+                      <Link
+                        key={service.slug}
+                        to={`/services/${service.slug}`}
+                        onClick={() => setIsMegaMenuOpen(false)}
+                        className="block rounded-lg p-3 transition-colors hover:bg-emerald-50/70"
+                      >
+                        <div className="text-sm font-medium text-slate-900">
+                          {service.title}
+                        </div>
+                        <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+                          {service.shortDescription}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          <NavLink to="/about" className={navLinkClass}>
-            About
-          </NavLink>
-        </nav>
+            <NavLink to="/about" className={navLinkClass}>
+              About
+            </NavLink>
 
-        {/* CTA */}
-        <Link
-          to="/contact"
-          className="bg-blue-600 text-white px-5 py-3 rounded-lg"
+            <NavLink to="/contact" className={navLinkClass}>
+              Contact
+            </NavLink>
+          </nav>
+
+          {/* Outlined Mint-Emerald Pill CTA */}
+          <Link
+            to="/contact"
+            className="rounded-full border border-emerald-400 px-6 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-emerald-500 hover:bg-emerald-500 hover:text-white"
+          >
+            Get Started
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden"
+          aria-controls="mobile-menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-label="Toggle navigation menu"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
         >
-          Get in touch
-        </Link>
+          {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
+
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <nav
+          id="mobile-menu"
+          className="border-t border-slate-100 bg-white px-6 py-4 md:hidden"
+          aria-label="Mobile navigation"
+        >
+          <div className="flex flex-col gap-3">
+            <NavLink
+              to="/"
+              end
+              className={navLinkClass}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Home
+            </NavLink>
+
+            <div className="flex flex-col gap-2">
+              <NavLink
+                to="/services"
+                end
+                className={navLinkClass}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Services
+              </NavLink>
+              <div className="flex flex-col gap-1.5 border-l border-slate-200 pl-3">
+                {services.map((service) => (
+                  <Link
+                    key={service.slug}
+                    to={`/services/${service.slug}`}
+                    className="py-1 text-xs text-slate-500 hover:text-emerald-600"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {service.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <NavLink
+              to="/about"
+              className={navLinkClass}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              About
+            </NavLink>
+
+            <NavLink
+              to="/contact"
+              className={navLinkClass}
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Contact
+            </NavLink>
+
+            <Link
+              to="/contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="mt-2 inline-flex items-center justify-center rounded-full border border-emerald-400 px-6 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-emerald-500 hover:bg-emerald-500 hover:text-white"
+            >
+              Get Started
+            </Link>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

@@ -14,7 +14,7 @@ export default function ServiceDetails() {
       <ul className="mt-6 space-y-2">
         {service?.features.map((feature, index) => (
           <li key={index} className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
+            <span className="w-2 h-2 bg-emerald-500 rounded-full"></span>
             {feature}
           </li>
         ))}

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none">
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8BE86E" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="mintPad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#86EFAC" />
+      <stop offset="100%" stop-color="#22C55E" />
+    </linearGradient>
+    <linearGradient id="mintBeam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#86EFAC" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="goldCoin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#EAB308" />
+    </linearGradient>
+    <linearGradient id="pillarFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9E7FA" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="darkGrid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#94A3B8" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  <!-- Soft ambient white-to-mint backdrop -->
+  <rect width="640" height="520" fill="#FFFFFF" />
+  <circle cx="430" cy="240" r="190" fill="url(#bgGlow)" />
+
+  <!-- Subtle background isometric pillars -->
+  <g opacity="0.75">
+    <polygon points="315,75 340,60 365,75 340,90" fill="#F1EFFD" />
+    <polygon points="315,75 340,90 340,185 315,170" fill="url(#pillarFade)" />
+    <polygon points="340,90 365,75 365,170 340,185" fill="#E3E0F7" opacity="0.55" />
+
+    <polygon points="545,105 570,90 595,105 570,120" fill="#F1EFFD" />
+    <polygon points="545,105 570,120 570,220 545,205" fill="url(#pillarFade)" />
+    <polygon points="570,120 595,105 595,205 570,220" fill="#E3E0F7" opacity="0.55" />
+
+    <polygon points="95,380 120,365 145,380 120,395" fill="#F1EFFD" />
+    <polygon points="95,380 120,395 120,475 95,460" fill="url(#pillarFade)" />
+    <polygon points="120,395 145,380 145,460 120,475" fill="#E3E0F7" opacity="0.55" />
+  </g>
+
+  <!-- Bottom-right dark isometric grid floor -->
+  <g>
+    <polygon points="150,490 420,330 630,452 360,518" fill="url(#darkGrid)" />
+    <!-- Isometric grid lines -->
+    <g stroke="#334155" stroke-width="1.2">
+      <line x1="205" y1="458" x2="415" y2="518" />
+      <line x1="260" y1="425" x2="490" y2="510" />
+      <line x1="315" y1="392" x2="545" y2="485" />
+      <line x1="370" y1="360" x2="595" y2="462" />
+      <line x1="220" y1="505" x2="475" y2="362" />
+      <line x1="295" y1="515" x2="530" y2="394" />
+      <line x1="370" y1="515" x2="585" y2="426" />
+    </g>
+    <!-- Glowing green grid intersection dots -->
+    <g fill="#4ADE80">
+      <circle cx="260" cy="425" r="2.5" />
+      <circle cx="315" cy="392" r="2.5" />
+      <circle cx="370" cy="360" r="2.5" />
+      <circle cx="335" cy="442" r="2.8" />
+      <circle cx="390" cy="410" r="2.8" />
+      <circle cx="445" cy="378" r="2.5" />
+      <circle cx="410" cy="460" r="2.8" />
+      <circle cx="465" cy="428" r="2.8" />
+      <circle cx="520" cy="396" r="2.5" />
+      <circle cx="485" cy="478" r="2.5" />
+      <circle cx="540" cy="446" r="2.5" />
+    </g>
+  </g>
+
+  <!-- Central Cloud Server Tower (Isometric) -->
+  <g filter="url(#softShadow)">
+    <!-- Top face -->
+    <polygon points="365,112 455,60 545,112 455,164" fill="#F5F4FF" />
+    <!-- Left face -->
+    <polygon points="365,112 455,164 455,342 365,290" fill="#E3E1F8" />
+    <!-- Right face -->
+    <polygon points="455,164 545,112 545,290 455,342" fill="#CFCBF0" />
+
+    <!-- Server rack dark panels (left face) -->
+    <polygon points="378,136 442,173 442,193 378,156" fill="#1E293B" />
+    <polygon points="378,166 442,203 442,223 378,186" fill="#1E293B" />
+    <polygon points="378,196 442,233 442,253 378,216" fill="#1E293B" />
+
+    <!-- Status LEDs & progress bars on left panels -->
+    <polygon points="384,146 410,161 410,166 384,151" fill="#4ADE80" />
+    <polygon points="416,164 434,175 434,180 416,169" fill="#FACC15" />
+
+    <polygon points="384,176 422,198 422,203 384,181" fill="#38BDF8" />
+    <polygon points="426,200 436,206 436,211 426,205" fill="#4ADE80" />
+
+    <polygon points="384,206 404,218 404,223 384,211" fill="#A78BFA" />
+    <polygon points="410,221 434,235 434,240 410,226" fill="#4ADE80" />
+
+    <!-- Server telemetry screen (right face) -->
+    <polygon points="468,173 532,136 532,232 468,269" fill="#1E293B" />
+    <!-- Donut chart & metric lines inside right screen -->
+    <ellipse cx="489" cy="186" rx="11" ry="14" stroke="#4ADE80" stroke-width="4" fill="none" />
+    <path d="M489 172 A11 14 0 0 1 500 186" stroke="#FACC15" stroke-width="4" fill="none" />
+    <line x1="507" y1="168" x2="524" y2="158" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+    <line x1="507" y1="178" x2="520" y2="170" stroke="#A78BFA" stroke-width="3" stroke-linecap="round" />
+    <line x1="477" y1="226" x2="522" y2="200" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" />
+    <line x1="477" y1="238" x2="512" y2="218" stroke="#64748B" stroke-width="3" stroke-linecap="round" />
+    <line x1="477" y1="250" x2="524" y2="223" stroke="#FACC15" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Angled Dashboard Monitor attached on Server Front-Left -->
+  <g filter="url(#softShadow)">
+    <polygon points="325,244 378,214 432,245 379,275" fill="#F8FAFC" />
+    <polygon points="325,244 379,275 379,312 325,281" fill="#E2E8F0" />
+    <polygon points="379,275 432,245 432,282 379,312" fill="#CBD5E1" />
+    <polygon points="338,246 378,223 418,246 378,269" fill="#1E293B" />
+    <!-- Glowing green analytics wave -->
+    <path d="M348 251 Q364 234 378 244 T406 244 L378 262 Z" fill="#4ADE80" opacity="0.85" />
+  </g>
+
+  <!-- Data Cables connecting Left Pad -> Server -> Right Pad -->
+  <g fill="none" stroke-width="3.2" stroke-linecap="round">
+    <path d="M250,350 C285,365 305,345 338,312" stroke="#1E293B" />
+    <path d="M262,356 C295,371 315,351 348,318" stroke="#4ADE80" />
+    <path d="M274,362 C305,377 325,357 358,324" stroke="#FACC15" />
+
+    <path d="M468,322 C495,345 505,355 528,365" stroke="#1E293B" />
+    <path d="M480,315 C507,338 517,348 540,358" stroke="#4ADE80" />
+    <path d="M492,308 C519,331 529,341 552,351" stroke="#38BDF8" />
+  </g>
+
+  <!-- Left Isometric Web & API Platform -->
+  <g filter="url(#softShadow)">
+    <polygon points="90,348 188,292 286,348 188,404" fill="#F5F4FF" />
+    <polygon points="90,348 188,404 188,434 90,378" fill="#E3E1F8" />
+    <polygon points="188,404 286,348 286,378 188,434" fill="#CFCBF0" />
+    <!-- Glowing Mint Surface -->
+    <polygon points="128,348 188,314 248,348 188,382" fill="url(#mintPad)" />
+    <!-- Upward holographic light beam -->
+    <polygon points="128,348 188,314 248,348 248,248 128,248" fill="url(#mintBeam)" />
+  </g>
+
+  <!-- Floating Golden UI / Code / Cloud Badges above Left Platform -->
+  <g filter="url(#softShadow)">
+    <!-- Badge 1: Code brackets </> -->
+    <g transform="translate(182, 215)">
+      <circle cx="0" cy="0" r="24" fill="url(#goldCoin)" />
+      <circle cx="0" cy="0" r="19" stroke="#FEF9C3" stroke-width="2" fill="none" />
+      <path d="M-6 -4 L-11 0 L-6 4 M6 -4 L11 0 L6 4 M2 -6 L-2 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Badge 2: Lightning / Fast performance -->
+    <g transform="translate(232, 260)">
+      <circle cx="0" cy="0" r="18" fill="url(#goldCoin)" />
+      <circle cx="0" cy="0" r="14" stroke="#FEF9C3" stroke-width="1.6" fill="none" />
+      <polygon points="1,-8 -6,1 0,1 -1,8 6,-1 0,-1" fill="#FFFFFF" />
+    </g>
+
+    <!-- Badge 3: Floating Web Card -->
+    <g transform="translate(148, 286)">
+      <circle cx="0" cy="0" r="17" fill="url(#goldCoin)" />
+      <circle cx="0" cy="0" r="13" stroke="#FEF9C3" stroke-width="1.5" fill="none" />
+      <rect x="-7" y="-5" width="14" height="10" rx="2" stroke="#FFFFFF" stroke-width="2" fill="none" />
+      <line x1="-7" y1="-1" x2="7" y2="-1" stroke="#FFFFFF" stroke-width="1.5" />
+    </g>
+  </g>
+
+  <!-- Right Isometric Cloud & Global Network Node -->
+  <g filter="url(#softShadow)">
+    <polygon points="445,356 525,310 605,356 525,402" fill="#F5F4FF" />
+    <polygon points="445,356 525,402 525,426 445,380" fill="#E3E1F8" />
+    <polygon points="525,402 605,356 605,380 525,426" fill="#CFCBF0" />
+    <polygon points="475,356 525,327 575,356 525,385" fill="url(#mintPad)" />
+    <polygon points="475,356 525,327 575,356 575,270 475,270" fill="url(#mintBeam)" />
+
+    <!-- Glowing Cloud & Connected Globe -->
+    <circle cx="525" cy="276" r="32" fill="#FFFFFF" stroke="#86EFAC" stroke-width="2" />
+    <ellipse cx="525" cy="276" rx="14" ry="32" stroke="#4ADE80" stroke-width="1.5" fill="none" />
+    <line x1="493" y1="276" x2="557" y2="276" stroke="#4ADE80" stroke-width="1.5" />
+    <line x1="499" y1="260" x2="551" y2="260" stroke="#86EFAC" stroke-width="1.2" />
+    <line x1="499" y1="292" x2="551" y2="292" stroke="#86EFAC" stroke-width="1.2" />
+    <circle cx="510" cy="264" r="3.5" fill="#22C55E" />
+    <circle cx="540" cy="284" r="3.5" fill="#FACC15" />
+    <circle cx="526" cy="256" r="3.5" fill="#38BDF8" />
+  </g>
+
+  <!-- Stylized Developer Character on Circular Pad -->
+  <g filter="url(#softShadow)">
+    <!-- Circular Platform -->
+    <ellipse cx="385" cy="454" rx="44" ry="22" fill="#CFCBF0" />
+    <ellipse cx="385" cy="446" rx="44" ry="22" fill="#F5F4FF" />
+
+    <!-- Legs / Trousers -->
+    <path d="M377 410 L377 440 L383 442 L385 414 L390 442 L396 440 L394 410 Z" fill="#4F46E5" />
+    <!-- Yellow Jacket / Torso -->
+    <path d="M373 380 C373 374 397 374 397 380 L399 412 L372 412 Z" fill="#FACC15" />
+    <!-- Head -->
+    <circle cx="385" cy="364" r="9" fill="#FDBA74" />
+    <path d="M376 362 C376 353 394 353 394 362 C391 359 380 359 376 362 Z" fill="#1E293B" />
+    <!-- Glowing Green Tablet in Hand -->
+    <polygon points="354,376 373,367 373,393 354,402" fill="#4ADE80" stroke="#FFFFFF" stroke-width="1.8" />
+    <line x1="358" y1="382" x2="369" y2="377" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+    <line x1="358" y1="388" x2="366" y2="384" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+</svg>

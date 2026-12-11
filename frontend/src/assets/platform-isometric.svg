@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <defs>
+    <linearGradient id="platMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8BE86E" />
+      <stop offset="100%" stop-color="#22C55E" />
+    </linearGradient>
+    <linearGradient id="platGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#EAB308" />
+    </linearGradient>
+    <filter id="platShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#94A3B8" flood-opacity="0.2" />
+    </filter>
+  </defs>
+
+  <rect width="560" height="400" fill="#FFFFFF" />
+  <circle cx="280" cy="200" r="155" fill="#ECFDF5" />
+
+  <!-- Base Isometric Platform -->
+  <g filter="url(#platShadow)">
+    <polygon points="75,245 280,128 485,245 280,362" fill="#F5F4FF" />
+    <polygon points="75,245 280,362 280,382 75,265" fill="#E3E1F8" />
+    <polygon points="280,362 485,245 485,265 280,382" fill="#CFCBF0" />
+  </g>
+
+  <!-- Central Web Dashboard Screen -->
+  <g filter="url(#platShadow)">
+    <rect x="165" y="72" width="230" height="150" rx="14" fill="#1E293B" />
+    <rect x="177" y="96" width="206" height="114" rx="8" fill="#0F172A" />
+    <!-- Window Dots -->
+    <circle cx="182" cy="84" r="3.5" fill="#FACC15" />
+    <circle cx="194" cy="84" r="3.5" fill="#4ADE80" />
+    <circle cx="206" cy="84" r="3.5" fill="#38BDF8" />
+    <!-- Dashboard Chart Bars -->
+    <rect x="195" y="158" width="18" height="36" rx="4" fill="#334155" />
+    <rect x="223" y="140" width="18" height="54" rx="4" fill="#4ADE80" />
+    <rect x="251" y="124" width="18" height="70" rx="4" fill="url(#platMint)" />
+    <rect x="279" y="148" width="18" height="46" rx="4" fill="#38BDF8" />
+    <rect x="307" y="114" width="18" height="80" rx="4" fill="url(#platGold)" />
+    <rect x="335" y="132" width="18" height="62" rx="4" fill="#4ADE80" />
+  </g>
+
+  <!-- Floating Mobile App Card (Left) -->
+  <g filter="url(#platShadow)">
+    <rect x="85" y="145" width="96" height="155" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <rect x="97" y="164" width="72" height="46" rx="8" fill="url(#platMint)" />
+    <rect x="97" y="222" width="72" height="12" rx="6" fill="#E2E8F0" />
+    <rect x="97" y="242" width="52" height="12" rx="6" fill="#F1F5F9" />
+    <rect x="97" y="266" width="72" height="18" rx="9" fill="#1E293B" />
+  </g>
+
+  <!-- Floating Cloud Cluster Badge (Right) -->
+  <g filter="url(#platShadow)">
+    <rect x="372" y="158" width="112" height="92" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+    <path d="M408 214 H452 C460 214 466 208 466 200 C466 193 460 187 453 186 C450 177 441 171 431 171 C419 171 410 180 409 191 C402 192 397 198 397 204 C397 210 402 214 408 214 Z" fill="url(#platMint)" />
+    <circle cx="458" cy="176" r="13" fill="url(#platGold)" />
+    <path d="M453 176 L457 180 L464 172" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Connecting Data Lines -->
+  <path d="M181 230 C215 265 235 280 280 280 C325 280 345 260 372 232" stroke="#4ADE80" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" />
+  <circle cx="280" cy="280" r="7" fill="#22C55E" />
+</svg>
