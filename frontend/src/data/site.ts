@@ -22,6 +22,12 @@ export interface SiteConfig {
     email: string;
     phone: string;
     location: string;
+    emailDelivery: {
+      serviceId: string;
+      templateId: string;
+      publicKey: string;
+      captchaSiteKey: string;
+    };
   };
   copyright: string;
 }
@@ -55,6 +61,12 @@ export const siteConfig: SiteConfig = {
     email: "pvharisragul06@gmail.com",
     phone: "+91 8610577691",
     location: "Remote / Worldwide",
+    emailDelivery: {
+      serviceId: "service_kq0un4j",
+      templateId: "template_798n94w",
+      publicKey: "aUFkl-OsUuBsq091B",
+      captchaSiteKey: "6Ldy8EQuAAAAAJSbZzEVbNrbkGdgOueYKcSxZC1r",
+    },
   },
   copyright: "© 2026 My First App. All rights reserved.",
 };
