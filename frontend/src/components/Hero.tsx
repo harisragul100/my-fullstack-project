@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import heroIsometric from "../assets/hero-isometric.svg";
+import { heroContent } from "../data/hero";
 import { siteConfig } from "../data/site";
 
 export default function Hero() {
@@ -8,9 +9,10 @@ export default function Hero() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 sm:px-10 lg:grid-cols-12">
         {/* Left copy + gradient pill CTA matching reference screenshot */}
         <div className="lg:col-span-5">
-          <h1 className="text-4xl font-extrabold tracking-tight text-slate-700 sm:text-5xl leading-[1.15]">
-            Smart &amp; Scalable
-            <span className="block text-slate-800">Digital Products</span>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">{heroContent.eyebrow}</p>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-700 leading-[1.15] sm:text-5xl">
+            {heroContent.title}
+            <span className="block text-slate-800">{heroContent.highlight}</span>
           </h1>
 
           <p className="mt-5 text-sm leading-relaxed text-slate-500 sm:text-base">
@@ -31,7 +33,7 @@ export default function Hero() {
         <div className="flex justify-center lg:col-span-7 lg:justify-end">
           <img
             src={heroIsometric}
-            alt="Isometric web, mobile, and cloud engineering infrastructure"
+            alt={heroContent.imageAlt}
             className="w-full max-w-2xl object-contain"
           />
         </div>
