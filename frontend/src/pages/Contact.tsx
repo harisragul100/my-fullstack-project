@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { siteConfig } from "../data/site";
 
 type RecaptchaApi = {
-  render: (
+  render?: (
     container: HTMLElement,
     options: {
       sitekey: string;
@@ -12,7 +12,7 @@ type RecaptchaApi = {
       "error-callback": () => void;
     },
   ) => number;
-  reset: (widgetId?: number) => void;
+  reset?: (widgetId?: number) => void;
 };
 
 declare global {
@@ -34,10 +34,21 @@ export default function Contact() {
 
     let isMounted = true;
     let script: HTMLScriptElement | null = null;
+    let readinessAttempts = 0;
 
     const renderCaptcha = () => {
       const recaptcha = window.grecaptcha;
-      if (!isMounted || !recaptcha || captchaWidgetIdRef.current !== null) return;
+      if (!isMounted || captchaWidgetIdRef.current !== null) return;
+
+      if (!recaptcha || typeof recaptcha.render !== "function") {
+        if (readinessAttempts < 50) {
+          readinessAttempts += 1;
+          window.setTimeout(renderCaptcha, 100);
+        } else {
+          setNotice("The CAPTCHA could not load. Please refresh the page and try again.");
+        }
+        return;
+      }
 
       captchaWidgetIdRef.current = recaptcha.render(container, {
         sitekey: siteConfig.contact.emailDelivery.captchaSiteKey,
@@ -45,7 +56,10 @@ export default function Contact() {
           setCaptchaToken(token);
           setNotice("");
         },
-        "expired-callback": () => setCaptchaToken(""),
+        "expired-callback": () => {
+          setCaptchaToken("");
+          setNotice("The CAPTCHA expired. Please complete it again.");
+        },
         "error-callback": () => {
           setCaptchaToken("");
           setNotice("The CAPTCHA could not load. Please refresh the page and try again.");
@@ -63,7 +77,7 @@ export default function Contact() {
       }
     };
 
-    if (window.grecaptcha?.render) {
+    if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
       renderCaptcha();
     } else {
       script = document.querySelector<HTMLScriptElement>("#google-recaptcha-api");
@@ -78,15 +92,15 @@ export default function Contact() {
       script.addEventListener("load", handleLoad);
       script.addEventListener("error", handleError);
       if (!script.parentNode) document.head.appendChild(script);
-      else if (script.dataset.loaded === "true" && window.grecaptcha?.render) renderCaptcha();
+      else if (script.dataset.loaded === "true") renderCaptcha();
     }
 
     return () => {
       isMounted = false;
       script?.removeEventListener("load", handleLoad);
       script?.removeEventListener("error", handleError);
-      if (captchaWidgetIdRef.current !== null && window.grecaptcha) {
-        window.grecaptcha.reset(captchaWidgetIdRef.current);
+      if (captchaWidgetIdRef.current !== null) {
+        window.grecaptcha?.reset?.(captchaWidgetIdRef.current);
       }
       captchaWidgetIdRef.current = null;
     };
@@ -139,8 +153,8 @@ export default function Contact() {
 
       formElement.reset();
       setCaptchaToken("");
-      if (captchaWidgetIdRef.current !== null && window.grecaptcha) {
-        window.grecaptcha.reset(captchaWidgetIdRef.current);
+      if (captchaWidgetIdRef.current !== null) {
+        window.grecaptcha?.reset?.(captchaWidgetIdRef.current);
       }
       setNotice("Thanks! Your message has been sent.");
     } catch {
